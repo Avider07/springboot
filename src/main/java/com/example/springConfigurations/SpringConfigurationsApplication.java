@@ -23,7 +23,7 @@ public class  SpringConfigurationsApplication {
 //		paytm.getRetryCount(5);
 
 
-		//now here we dont want to set the values from here so want to configure it from application.properties file so we will use @Value annotation in paymentService.java class to set the values from application.properties file
+		// Payment settings are bound from application.properties via paymentProperties.
 
 
 
