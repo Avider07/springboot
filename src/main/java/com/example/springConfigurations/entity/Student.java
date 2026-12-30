@@ -7,7 +7,7 @@ package com.example.springConfigurations.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
-@Entity     //this annotation is managed by JPA nnot managed by ioc because it dont has @Componenet annotation and it is used to mark a class as an entity bean. It is applied to the entity class name. The name of the entity can be specified explicitly using the name attribute of the @Entity annotation. If no name is specified, the default value is the name of the class.
+@Entity    //now this id,name,age,email,rollNo,subject will be converted into columns of the student table in the database.
 public class Student {
     @Id
     private Long id;

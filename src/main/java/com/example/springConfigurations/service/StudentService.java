@@ -12,10 +12,13 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public String createStudent(Student student)
+    public String createStudent(Student studentReq)
 
 
     {
+        Student studentResp= studentRepository.save(studentReq);  //this save method is provided by JPARespostory
+
+
 
         return "one more step to go to student repostory and creation then suucessfull";
        // return studentRepository.save(student);
