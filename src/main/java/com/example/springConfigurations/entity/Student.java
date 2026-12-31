@@ -5,11 +5,15 @@ package com.example.springConfigurations.entity;
 //so this student will simply gets converted into a database table and the fields will be converted into columns of that table. This is done by using @Entity annotation. This is a JPA annotation which is used to mark a class as an entity bean, so it must have a no-arg constructor, a primary key, and be non-final. The @Entity annotation is applied to the entity class name. The name of the entity can be specified explicitly using the name attribute of the @Entity annotation. If no name is specified, the default value is the name of the class.
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity    //now this id,name,age,email,rollNo,subject will be converted into columns of the student table in the database.
 public class Student {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
     private String name;
     private int age;

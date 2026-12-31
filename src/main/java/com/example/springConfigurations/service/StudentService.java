@@ -12,7 +12,7 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public String createStudent(Student studentReq)
+    public Student createStudent(Student studentReq)
 
 
     {
@@ -20,7 +20,7 @@ public class StudentService {
 
 
 
-        return "one more step to go to student repostory and creation then suucessfull";
+        return studentResp;
        // return studentRepository.save(student);
     }
 }

@@ -23,12 +23,11 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    String createStudent(@RequestBody Student student) //this annotation is used to map http post request json body to a object ,here object is student
+    Student createStudent(@RequestBody Student student) //this annotation is used to map http post request json body to a object ,here object is student
 
             //jackson library is used to map this json as object
     {
         System.out.println("inside createStudent method");
-        studentService.createStudent(student);
-        return "Student created successfully";
+        return studentService.createStudent(student);
     }
 }
