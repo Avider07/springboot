@@ -3,10 +3,9 @@ package com.example.springConfigurations.controller;
 
 import com.example.springConfigurations.entity.Student;
 import com.example.springConfigurations.service.StudentService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController   //ths annotation is used to mark a class as a controller where every method returns a domain object instead of a view. It is shorthand for including both @Controller and @ResponseBody annotations. It is used to create RESTful web services using Spring MVC.
 
@@ -29,5 +28,12 @@ public class StudentController {
     {
         System.out.println("inside createStudent method");
         return studentService.createStudent(student);
+    }
+
+    @GetMapping("/get/{id}")
+    ResponseEntity<Student> getStudentById(@PathVariable Long id)
+    {
+       Student Resp=  studentService.getStudentById(id);
+       return Resp!=null ? ResponseEntity.ok(Resp) : ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
     }
 }
